@@ -51,7 +51,7 @@ sudo apt install nvidia-cuda-dev nvidia-cuda-toolkit
 ⚠️ Warning:
 You might require ffmpeg version >= 4.3. Check the troubleshooting section for more information.
 
-#### Compilation:
+#### Compilation
 ```bash
 git clone https://github.com/loki-47-6F-64/sunshine.git --recurse-submodules
 ```
@@ -65,7 +65,7 @@ cmake -DCMAKE_C_COMPILER=gcc-10 -DCMAKE_CXX_COMPILER=g++-10 ..
 make -j ${nproc}
 ```
 
-#### Setup:
+#### Setup
 ℹ️ sunshine needs access to uinput to create mouse and gamepad events:
 
 - Add user to group 'input':
@@ -125,7 +125,7 @@ Install the dependencies:
   pacman -S mingw-w64-x86_64-binutils mingw-w64-x86_64-openssl mingw-w64-x86_64-cmake mingw-w64-x86_64-toolchain mingw-w64-x86_64-opus mingw-w64-x86_64-x265 mingw-w64-x86_64-boost git mingw-w64-x86_64-make cmake make gcc
   ```
 
-#### Compilation:
+#### Compilation
 ```batch
 git clone https://github.com/loki-47-6F-64/sunshine.git --recursive
 ```
