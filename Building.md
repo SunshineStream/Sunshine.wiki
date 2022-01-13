@@ -15,44 +15,43 @@ Otherwise:
 <!-- - [Fedora 33](#fedora-33) -->
 <!-- - [Fedora 35](#fedora-35) -->
 
-### Requirements:
-
 ### Ubuntu-20.04
 Install the dependencies:
 
-#### Common
+#### Common Dependencies
 ```
 sudo apt install cmake gcc-10 g++-10 libssl-dev libavdevice-dev libboost-thread-dev libboost-filesystem-dev libboost-log-dev libpulse-dev libopus-dev libevdev-dev
 ```
 
-#### X11
+#### X11 Dependencies
 ```
 sudo apt install libxtst-dev libx11-dev libxrandr-dev libxfixes-dev libxcb1-dev libxcb-shm0-dev libxcb-xfixes0-dev
 ```
 
-#### KMS
+#### KMS Dependencies
 This requires additional [setup](README.md#Setup).
 ```
 sudo apt install libdrm-dev libcap-dev
 ```
 
-#### Wayland
+#### Wayland Dependencies
 This is for wlroots based compositores, such as Sway
 ```
 sudo apt install libwayland-dev
 ```
 
-#### Cuda + NvFBC
+#### Cuda + NvFBC Dependencies
 ❗ This requires proprietary software
 ⚠️ On Ubuntu 20.04, the cuda compiler will fail since it's version is too old, it's recommended you compile the sources with the [build scripts](scripts/README.md)
 ```
 sudo apt install nvidia-cuda-dev nvidia-cuda-toolkit
 ```
 
+#### FFMPEG Dependencies
 ⚠️ Warning:
 You might require ffmpeg version >= 4.3. Check the troubleshooting section for more information.
 
-### Compilation:
+#### Compilation:
 ```bash
 git clone https://github.com/loki-47-6F-64/sunshine.git --recurse-submodules
 ```
@@ -98,7 +97,7 @@ It's necessary to allow Sunshine to use KMS
 - `sudo setcap cap_sys_admin+p sunshine`
 
 
-### Trouleshooting:
+#### Trouleshooting:
 - If you get "Could not create Sunshine Gamepad: Permission Denied", ensure you are part of the group "input":
 	- `groups $USER`
 	
@@ -116,14 +115,17 @@ It's necessary to allow Sunshine to use KMS
 	- Ubuntu started to ship ffmpeg 4.3 starting with groovy (20.10). If you're using an older version, you could use [this PPA](https://launchpad.net/%7Esavoury1/+archive/ubuntu/ffmpeg4) instead of upgrading. **Using PPAs is dangerous and may break your system. Use it at your own risk.**
 
 ## Windows
+
+### Windows 10
 Install the dependencies:
 
+#### Dependencies
 * First you need to install [MSYS2](https://www.msys2.org), then startup "MSYS2 MinGW 64-bit" and install the following packages using:
   ```batch
   pacman -S mingw-w64-x86_64-binutils mingw-w64-x86_64-openssl mingw-w64-x86_64-cmake mingw-w64-x86_64-toolchain mingw-w64-x86_64-opus mingw-w64-x86_64-x265 mingw-w64-x86_64-boost git mingw-w64-x86_64-make cmake make gcc
   ```
 
-### Compilation:
+#### Compilation:
 ```batch
 git clone https://github.com/loki-47-6F-64/sunshine.git --recursive
 ```
