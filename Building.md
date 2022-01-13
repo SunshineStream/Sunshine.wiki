@@ -97,7 +97,7 @@ It's necessary to allow Sunshine to use KMS
 - `sudo setcap cap_sys_admin+p sunshine`
 
 
-#### Trouleshooting:
+#### Troubleshooting
 - If you get "Could not create Sunshine Gamepad: Permission Denied", ensure you are part of the group "input":
 	- `groups $USER`
 	
