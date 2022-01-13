@@ -1,1 +1,1 @@
-Welcome to the Sunshine wiki!
+Sunshine is a Gamestream host for Moonlight
