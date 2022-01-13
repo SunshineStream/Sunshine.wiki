@@ -1,4 +1,4 @@
-# Building
+**Building**
 - [Linux](#linux)
 - [Windows](#windows)
 
