@@ -1,4 +1,4 @@
-## Usage:
+## Usage
 - run `sunshine <directory of conf file>/sunshine.conf`
 - If running for the first time, make sure to note the username and password Sunshine showed to you, since you **cannot get back later**!
 - In Moonlight: Add PC manually
@@ -12,12 +12,12 @@
 - Click on one of the Applications listed
 - Have fun :)
 
-## Shortcuts:
+## Shortcuts
 All shortcuts start with CTRL + ALT + SHIFT, just like Moonlight
 - CTRL + ALT + SHIFT + N --> Hide/Unhide the cursor (This may be usefull for Remote Desktop Mode for Moonlight)
 - CTRL + ALT + SHIFT + F1/F13 --> Switch to different monitor for Streaming
 
-## Application List:
+## Application List
 **Note:** You can change the Application List in the "Apps" section of the User Interface `https://xxx.xxx.xxx.xxx:47990/`
 - You can use Environment variables in place of values
  - $(HOME) will be replaced by the value of $HOME
