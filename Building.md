@@ -104,7 +104,7 @@ It's necessary to allow Sunshine to use KMS
 - If Sunshine sends audio from the microphone instead of the speaker, try the following steps:
 	1. Check whether you're using Pulseaudio or Pipewire
 		- Pulseaudio: Use `pacmd list-sources | grep "name:"`
-		- Pipewire: Use `pactl info | grep Source`. In some causes you'd need to use the `sink` device. Try `pactl info | grep Sink`, if _Source_ doesn't work.
+		- Pipewire: Use `pactl info | grep Source`. In some causes you'd need to use the `sink` device. Try `pactl info | grep Sink`, if _Source_ doesn't work. If neither work, try `pactl list short sources` and use trial and error on each device.
 	2. Copy the name to the configuration option "audio_sink"
 	3. Restart sunshine
 
