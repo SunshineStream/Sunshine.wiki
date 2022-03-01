@@ -1,5 +1,6 @@
 ## Usage
-- run `sunshine <directory of conf file>/sunshine.conf`
+- run `sunshine <directory of conf file>/sunshine.conf`  
+ℹ️  The configuration file specified will be created if it doesn't exist
 - If running for the first time, make sure to note the username and password Sunshine showed to you, since you **cannot get back later**!
 - In Moonlight: Add PC manually
 - When Moonlight request you insert the correct pin on sunshine:
