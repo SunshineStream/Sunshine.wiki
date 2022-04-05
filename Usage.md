@@ -1,7 +1,11 @@
 ## Usage
+- See [setup](#setup) section for your specific OS
 - run `sunshine <directory of conf file>/sunshine.conf`  
 ℹ️  The configuration file specified will be created if it doesn't exist
 - If running for the first time, make sure to note the username and password Sunshine showed to you, since you **cannot get back later**!
+- Setup applications in the web ui  
+ℹ️ `assets/apps_<os>.json` is an [example](#application-list) of a list of applications that are started just before running a stream  
+❗ Application list is not fully supported on MacOS
 - In Moonlight: Add PC manually
 - When Moonlight request you insert the correct pin on sunshine:
  - Type in the URL bar of your browser: `https://xxx.xxx.xxx.xxx:47990` where `xxx.xxx.xxx.xxx` is the IP address of your computer
@@ -13,13 +17,99 @@
 - Click on one of the Applications listed
 - Have fun :)
 
+## Setup
+### Linux
+ℹ️ sunshine needs access to uinput to create mouse and gamepad events:
+
+- Add user to group 'input':
+  ```bash
+  usermod -a -G input $USER
+  ```
+- Create udev rules:
+ - Run the following command: 
+   ```bash
+   nano /etc/udev/rules.d/85-sunshine-input.rules
+   ```
+ - Input the following contents:  
+   `KERNEL=="uinput", GROUP="input", MODE="0660"`
+ - Save the file and exit
+   1. `CTRL+X` to start exit
+   2. `Y` to save modifications
+- `assets/sunshine.conf` is an example configuration file. Modify it as you see fit, then use it by running:  
+  ```bash
+  sunshine <path to conf>/sunshine.conf
+  ```
+- Configure autostart service  
+  `<build directory>/sunshine.service` is used to start sunshine in the background. To use it, do the following:
+ 1. Copy it to the users systemd  
+    ```bash
+    cp sunshine.service ~/.config/systemd/user/
+    ```
+ 2. Starting
+  - Onetime: 
+    ```bash
+    systemctl --user start sunshine
+    ```
+  - Always on boot:
+    ```bash
+    systemctl --user enable sunshine
+    ```
+
+#### Additional Setup for KMS:
+Please note that `cap_sys_admin` may as well be root, except you don't need to be root to run it.
+It's necessary to allow Sunshine to use KMS
+```bash
+sudo setcap cap_sys_admin+p sunshine
+```
+
+
+#### Troubleshooting
+- If you get "Could not create Sunshine Gamepad: Permission Denied", ensure you are part of the group "input":
+  ```bash
+  groups $USER
+  ```
+	
+- If Sunshine sends audio from the microphone instead of the speaker, try the following steps:
+	1. Check whether you're using Pulseaudio or Pipewire
+		- Pulseaudio:
+                  ```bash
+                  pacmd list-sources | grep "name:"
+                  ```
+		- Pipewire:  
+                  ```bash
+                  pactl info | grep Source
+                  ```
+                  In some causes you'd need to use the `sink` device. Try `pactl info | grep Sink`, if _Source_ doesn't work. If neither work, try `pactl list short sources` and use trial and error on each device.
+	2. Copy the name to the configuration option "audio_sink"
+	3. Restart sunshine
+
+- If you get "Error: Failed to create client: Daemon not running", ensure that your avahi-daemon is running:
+```bash
+systemctl status avahi-daemon
+```
+
+- If you use hardware acceleration on Linux using an Intel or an AMD GPU (with VAAPI), you will get tons of [graphical issues](https://github.com/loki-47-6F-64/sunshine/issues/228) if your ffmpeg version is < 4.3. If it is not available in your distribution's repositories, consider using a newer version of your distribution.
+	- Ubuntu started to ship ffmpeg 4.3 starting with groovy (20.10). If you're using an older version, you could use [this PPA](https://launchpad.net/%7Esavoury1/+archive/ubuntu/ffmpeg4) instead of upgrading. **Using PPAs is dangerous and may break your system. Use it at your own risk.**
+
+
+### MacOS
+- Sunshine can only access microphones on macOS due to system limitations. To stream system audio use [Soundflower](https://github.com/mattingalls/Soundflower) or [BlackHole](https://github.com/ExistentialAudio/BlackHole) and select their sink as audio device in `sunshine.conf`
+
+#### Usage & Limitations:
+- Command Keys are not forwarded by Moonlight. Right Option-Key is mapped to CMD-Key.
+- Gamepads are not supported
+
+### Windows
+- For gamepad support install [ViGEmBus](https://github.com/ViGEm/ViGEmBus/releases)
+
 ## Shortcuts
 All shortcuts start with CTRL + ALT + SHIFT, just like Moonlight
 - CTRL + ALT + SHIFT + N --> Hide/Unhide the cursor (This may be usefull for Remote Desktop Mode for Moonlight)
 - CTRL + ALT + SHIFT + F1/F13 --> Switch to different monitor for Streaming
 
 ## Application List
-**Note:** You can change the Application List in the "Apps" section of the User Interface `https://xxx.xxx.xxx.xxx:47990/`
+ℹ️ You can change the Application List in the "Apps" section of the User Interface `https://xxx.xxx.xxx.xxx:47990/`  
+❗ Application List is not fully support on MacOS
 - You can use Environment variables in place of values
  - $(HOME) will be replaced by the value of $HOME
  - $$ will be replaced by $ --> $$(HOME) will be replaced by $(HOME)
